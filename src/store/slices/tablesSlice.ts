@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
-import type { TablesState, CellUpdatePayload, AddTablePayload, CopyTablePayload } from '../../types/store.types';
+import type { TablesState, CellUpdatePayload, AddTablePayload, CopyTablePayload, ReorderTablesPayload } from '../../types/store.types';
 import type { TableData, ColumnConfig, RowData } from '../../types/table.types';
 
 const initialState: TablesState = {
@@ -102,8 +102,21 @@ const tablesSlice = createSlice({
       // Update the cell value
       row.cells[columnId] = value;
     },
+
+    reorderTables: (state, action: PayloadAction<ReorderTablesPayload>) => {
+      const { activeId, overId } = action.payload;
+      
+      const activeIndex = state.items.findIndex(table => table.id === activeId);
+      const overIndex = state.items.findIndex(table => table.id === overId);
+      
+      if (activeIndex !== -1 && overIndex !== -1 && activeIndex !== overIndex) {
+        // Remove the active item and insert it at the new position
+        const [movedTable] = state.items.splice(activeIndex, 1);
+        state.items.splice(overIndex, 0, movedTable);
+      }
+    },
   },
 });
 
-export const { addTable, copyTable, updateCell } = tablesSlice.actions;
+export const { addTable, copyTable, updateCell, reorderTables } = tablesSlice.actions;
 export default tablesSlice.reducer;

@@ -34,3 +34,8 @@ export interface CopyTablePayload {
 export interface SelectTablePayload {
   tableId: string;
 }
+
+export interface ReorderTablesPayload {
+  activeId: string;
+  overId: string;
+}

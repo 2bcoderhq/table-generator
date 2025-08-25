@@ -7,6 +7,26 @@
   margin-bottom: 1rem;
   width: 100%;
   border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+/* Drag and drop styles */
+.table-component--dragging {
+  transform: rotate(5deg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.table-component:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.drag-handle-area.draggable-area {
+  user-select: none;
+}
+
+.drag-handle-area.draggable-area:active {
+  cursor: grabbing !important;
 }
 
 .table-component__table {
@@ -32,6 +52,13 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+}
+
+.drag-handle-area {
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+  padding: 0.25rem 0;
 }
 
 .column-name {
@@ -103,6 +130,12 @@
   font-size: 0.8rem;
   font-family: inherit;
   outline: none;
+  color: black;
+}
+
+/* Cell text styles */
+.table-body__cell span {
+  color: black;
 }
 
 .cell-input:focus {

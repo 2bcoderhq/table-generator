@@ -37,6 +37,8 @@ const TableBody: React.FC<TableBodyProps> = ({ columns, rows, onCellUpdate }) =>
                   type={column.type === 'number' ? 'number' : 'text'}
                   value={row.cells[column.id] || ''}
                   onChange={(e) => handleCellChange(row.id, column.id, e.target.value)}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onFocus={(e) => e.stopPropagation()}
                   className="cell-input"
                 />
               ) : (

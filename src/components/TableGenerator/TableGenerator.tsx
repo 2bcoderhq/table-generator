@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import type { RootState, AppDispatch } from '../../store';
 import { showForm, hideForm } from '../../store/slices/uiSlice';
-import { copyTable, updateCell } from '../../store/slices/tablesSlice';
+import { copyTable, updateCell, reorderTables } from '../../store/slices/tablesSlice';
 import CreateTableForm from '../CreateTableForm';
 import TablesGrid from '../TablesGrid';
 import './TableGenerator.css';
@@ -27,6 +27,10 @@ const TableGenerator: React.FC = () => {
 
   const handleCellUpdate = (tableId: string, rowId: string, columnId: string, value: string) => {
     dispatch(updateCell({ tableId, rowId, columnId, value }));
+  };
+
+  const handleReorderTables = (activeId: string, overId: string) => {
+    dispatch(reorderTables({ activeId, overId }));
   };
 
   // Close dropdown when clicking outside
@@ -74,6 +78,7 @@ const TableGenerator: React.FC = () => {
           tables={tables}
           onCopy={handleCopyTable}
           onCellUpdate={handleCellUpdate}
+          onReorder={handleReorderTables}
         />
       </div>
     </div>
