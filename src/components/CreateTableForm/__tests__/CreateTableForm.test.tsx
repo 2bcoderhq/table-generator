@@ -132,7 +132,15 @@ describe('CreateTableForm', () => {
           { name: 'Age', type: 'number' },
           { name: 'City', type: 'select', options: ['New York', 'London', 'Paris', 'Tokyo'] },
         ],
-        initialRows: 3,
+        initialRows: 1,
+        initialData: [
+          {
+            name: '',
+            surname: '',
+            age: '',
+            city: '',
+          },
+        ],
       });
     });
 
@@ -157,7 +165,15 @@ describe('CreateTableForm', () => {
               { name: 'Age', type: 'number' },
               { name: 'City', type: 'select', options: ['New York', 'London', 'Paris', 'Tokyo'] },
             ],
-            initialRows: 3,
+            initialRows: 1,
+            initialData: [
+              {
+                name: '',
+                surname: '',
+                age: '',
+                city: '',
+              },
+            ],
           },
         })
       );

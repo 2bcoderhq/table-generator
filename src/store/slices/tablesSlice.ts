@@ -13,7 +13,7 @@ const tablesSlice = createSlice({
   initialState,
   reducers: {
     addTable: (state, action: PayloadAction<AddTablePayload>) => {
-      const { name, columns, initialRows = 3 } = action.payload;
+      const { name, columns, initialRows = 3, initialData = [] } = action.payload;
       
       // Create columns with IDs
       const tableColumns: ColumnConfig[] = columns.map(col => ({
@@ -21,14 +21,35 @@ const tablesSlice = createSlice({
         id: uuidv4(),
       }));
 
-      // Create initial rows
-      const rows: RowData[] = Array.from({ length: initialRows }, () => ({
-        id: uuidv4(),
-        cells: tableColumns.reduce((acc, col) => {
-          acc[col.id] = '';
-          return acc;
-        }, {} as Record<string, string>),
-      }));
+      // Create initial rows with data if provided
+      let rows: RowData[];
+      if (initialData.length > 0) {
+        // Use provided initial data
+        rows = initialData.map((rowData, index) => {
+          const rowId = uuidv4();
+          const cells: Record<string, string> = {};
+          
+          // Map form data to column IDs
+          tableColumns.forEach((col, colIndex) => {
+            const formField = Object.keys(rowData)[colIndex];
+            cells[col.id] = rowData[formField] || '';
+          });
+          
+          return {
+            id: rowId,
+            cells,
+          };
+        });
+      } else {
+        // Create empty rows
+        rows = Array.from({ length: initialRows }, () => ({
+          id: uuidv4(),
+          cells: tableColumns.reduce((acc, col) => {
+            acc[col.id] = '';
+            return acc;
+          }, {} as Record<string, string>),
+        }));
+      }
 
       const newTable: TableData = {
         id: uuidv4(),

@@ -24,6 +24,7 @@ export interface TableConfig {
   name: string;
   columns: Omit<ColumnConfig, 'id'>[];
   initialRows?: number;
+  initialData?: Record<string, string>[];
 }
 
 export interface GridPosition {
