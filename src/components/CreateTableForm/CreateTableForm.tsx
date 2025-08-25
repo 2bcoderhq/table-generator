@@ -30,7 +30,7 @@ const CreateTableForm: React.FC<CreateTableFormProps> = ({ onSubmit }) => {
         { name: 'Age', type: 'number' as const },
         { name: 'City', type: 'select' as const, options: ['New York', 'London', 'Paris', 'Tokyo'] },
       ],
-      initialRows: 1,
+      initialRows: 4,
       initialData: [formData], // Pass the form data as initial row
     };
 

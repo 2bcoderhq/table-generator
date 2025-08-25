@@ -24,8 +24,8 @@ const tablesSlice = createSlice({
       // Create initial rows with data if provided
       let rows: RowData[];
       if (initialData.length > 0) {
-        // Use provided initial data
-        rows = initialData.map((rowData, index) => {
+        // Start with provided initial data
+        const dataRows = initialData.map((rowData, index) => {
           const rowId = uuidv4();
           const cells: Record<string, string> = {};
           
@@ -40,6 +40,17 @@ const tablesSlice = createSlice({
             cells,
           };
         });
+        
+        // Add additional empty rows to reach minimum of initialRows
+        const additionalRows = Array.from({ length: initialRows - initialData.length }, () => ({
+          id: uuidv4(),
+          cells: tableColumns.reduce((acc, col) => {
+            acc[col.id] = '';
+            return acc;
+          }, {} as Record<string, string>),
+        }));
+        
+        rows = [...dataRows, ...additionalRows];
       } else {
         // Create empty rows
         rows = Array.from({ length: initialRows }, () => ({
