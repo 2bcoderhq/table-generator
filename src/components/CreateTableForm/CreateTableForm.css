@@ -30,6 +30,7 @@
   border-radius: 4px;
   font-size: 0.875rem;
   background: white;
+  color: #000;
   transition: border-color 0.2s;
   width: 100%;
   box-sizing: border-box;
@@ -51,7 +52,7 @@
 }
 
 .form-column select option {
-  color: #333;
+  color: #000;
 }
 
 .form-column select option[value=""] {
@@ -59,7 +60,7 @@
 }
 
 .city-select {
-  color: #333;
+  color: #000;
 }
 
 .city-select:invalid,
