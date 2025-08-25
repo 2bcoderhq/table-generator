@@ -4,7 +4,7 @@ import type { RootState, AppDispatch } from '../../store';
 import { showForm, hideForm } from '../../store/slices/uiSlice';
 import { copyTable, updateCell } from '../../store/slices/tablesSlice';
 import CreateTableForm from '../CreateTableForm';
-import TableComponent from '../TableComponent';
+import TablesGrid from '../TablesGrid';
 import './TableGenerator.css';
 
 const TableGenerator: React.FC = () => {
@@ -70,22 +70,11 @@ const TableGenerator: React.FC = () => {
       </div>
 
       <div className="table-generator__content">
-        <div className="tables-container">
-          {tables.length === 0 ? (
-            <div className="empty-state">
-              <p>No tables created yet. Click "Create table" to get started!</p>
-            </div>
-          ) : (
-            tables.map((table) => (
-              <TableComponent
-                key={table.id}
-                table={table}
-                onCopy={handleCopyTable}
-                onCellUpdate={handleCellUpdate}
-              />
-            ))
-          )}
-        </div>
+        <TablesGrid
+          tables={tables}
+          onCopy={handleCopyTable}
+          onCellUpdate={handleCellUpdate}
+        />
       </div>
     </div>
   );

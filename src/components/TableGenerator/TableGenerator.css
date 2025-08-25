@@ -69,22 +69,7 @@
   margin-top: 0.25rem;
 }
 
-.empty-state {
-  text-align: center;
-  color: #666666;
-  font-style: italic;
-  padding: 2rem;
-}
 
-.tables-container {
-  margin-top: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-  width: 100%;
-  max-width: none;
-  padding-right: 1rem;
-}
 
 /* Responsive Design */
 @media (max-width: 768px) {

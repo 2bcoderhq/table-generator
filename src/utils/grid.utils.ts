@@ -6,15 +6,34 @@ import type { GridPosition } from '../types';
  * 4+ tables start new row
  */
 export const calculateGridPosition = (
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _tableIndex: number,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _totalTables: number
+  tableIndex: number,
+  totalTables: number
 ): GridPosition => {
-  // This will be implemented in a later task
+  // Calculate which row this table should be in
+  const row = Math.floor(tableIndex / 3);
+  
+  // Calculate position within the row (0, 1, or 2)
+  const column = tableIndex % 3;
+  
+  // Calculate how many tables are in this specific row
+  const startOfRow = row * 3;
+  const endOfRow = Math.min(startOfRow + 3, totalTables);
+  const tablesInThisRow = endOfRow - startOfRow;
+  
+  // Determine width based on number of tables in this row
+  // Adjust widths to account for gap (1rem) between elements
+  let width: string;
+  if (tablesInThisRow === 1) {
+    width = '100%';
+  } else if (tablesInThisRow === 2) {
+    width = 'calc(50% - 0.5rem)'; // 50% minus half the gap
+  } else {
+    width = 'calc(33.333% - 0.667rem)'; // 33.33% minus 2/3 of the gap
+  }
+  
   return {
-    width: '100%',
-    row: 0,
-    column: 0,
+    width,
+    row,
+    column,
   };
 };
