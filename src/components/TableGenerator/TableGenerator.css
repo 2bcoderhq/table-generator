@@ -1,16 +1,20 @@
 .table-generator {
-  padding: 1rem;
+  padding: 1rem 2rem;
+  background-color: #f5f5f5;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .table-generator__header {
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
 }
 
 .header-top {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   width: 100%;
 }
 
@@ -22,7 +26,7 @@
 
 .header-left h2 {
   margin: 0;
-  color: #333;
+  color: #333333;
   font-size: 1.5rem;
   line-height: 1.2;
 }
@@ -62,18 +66,24 @@
 }
 
 .table-generator__content {
-  margin-top: 1rem;
+  margin-top: 0.25rem;
 }
 
 .empty-state {
   text-align: center;
-  color: #666;
+  color: #666666;
   font-style: italic;
   padding: 2rem;
 }
 
 .tables-container {
-  margin-top: 1rem;
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: none;
+  padding-right: 1rem;
 }
 
 /* Responsive Design */

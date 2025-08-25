@@ -1,0 +1,117 @@
+/* TableComponent styles */
+.table-component {
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  width: 100%;
+  border: 1px solid #e0e0e0;
+}
+
+.table-component__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header {
+  background: #1e3a8a;
+}
+
+.table-header__cell {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-weight: 500;
+  color: white;
+  font-size: 0.875rem;
+  position: relative;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.column-name {
+  text-align: left;
+}
+
+.table-header__copy-btn {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.65rem;
+  margin-left: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.table-header__copy-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.table-body__row {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.table-body__row:last-child {
+  border-bottom: none;
+}
+
+.table-body__cell {
+  padding: 0.4rem 0.5rem;
+  border-right: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+
+.table-body__cell:last-child {
+  border-right: none;
+}
+
+.table-body__row:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.table-body__row:hover {
+  background: #f0f0f0;
+}
+
+/* Empty state */
+.table-component__empty {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* Required indicator styles */
+.required-indicator {
+  color: #ffeb3b;
+  font-weight: bold;
+}
+
+/* Cell input styles */
+.cell-input {
+  width: 100%;
+  border: none;
+  padding: 0.15rem;
+  background: transparent;
+  font-size: 0.8rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.cell-input:focus {
+  background: #fff;
+  border: 1px solid #4a90e2;
+  border-radius: 2px;
+  padding: 0.2rem;
+}
+
+.cell-input:hover {
+  background: rgba(74, 144, 226, 0.05);
+}

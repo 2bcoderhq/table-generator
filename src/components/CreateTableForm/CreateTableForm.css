@@ -43,7 +43,7 @@
 }
 
 .form-column input::placeholder {
-  color: #999;
+  color: #666;
 }
 
 .form-column select {
@@ -55,7 +55,16 @@
 }
 
 .form-column select option[value=""] {
-  color: #999;
+  color: #666;
+}
+
+.city-select {
+  color: #333;
+}
+
+.city-select:invalid,
+.city-select option[value=""][disabled] {
+  color: #666;
 }
 
 .add-btn {

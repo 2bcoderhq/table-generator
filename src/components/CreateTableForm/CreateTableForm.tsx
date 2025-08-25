@@ -90,8 +90,9 @@ const CreateTableForm: React.FC<CreateTableFormProps> = ({ onSubmit }) => {
             id="city"
             value={formData.city}
             onChange={(e) => handleInputChange('city', e.target.value)}
+            className="city-select"
           >
-            <option value="">City</option>
+            <option value="" disabled>City</option>
             <option value="New York">New York</option>
             <option value="London">London</option>
             <option value="Paris">Paris</option>
