@@ -31,3 +31,22 @@ export interface GridPosition {
   row: number;
   column: number;
 }
+
+// Utility types for grid positioning
+export type GridWidth = '100%' | '50%' | '33.33%';
+
+export interface GridCalculationResult {
+  positions: GridPosition[];
+  totalRows: number;
+}
+
+// Form-related types
+export interface CreateTableFormData {
+  name: string;
+  columns: Array<{
+    name: string;
+    type: ColumnConfig['type'];
+    options?: string[];
+  }>;
+  initialRows: number;
+}

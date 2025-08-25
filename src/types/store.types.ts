@@ -1,4 +1,4 @@
-import type { TableData } from './table.types';
+import type { TableData, TableConfig } from './table.types';
 
 // Redux state interfaces
 export interface TablesState {
@@ -9,4 +9,28 @@ export interface TablesState {
 export interface UIState {
   isFormVisible: boolean;
   selectedTableId: string | null;
+}
+
+// Root state interface
+export interface RootState {
+  tables: TablesState;
+  ui: UIState;
+}
+
+// Action payload types for Redux
+export interface CellUpdatePayload {
+  tableId: string;
+  rowId: string;
+  columnId: string;
+  value: string;
+}
+
+export interface AddTablePayload extends TableConfig {}
+
+export interface CopyTablePayload {
+  tableId: string;
+}
+
+export interface SelectTablePayload {
+  tableId: string;
 }

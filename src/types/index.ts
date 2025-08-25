@@ -5,5 +5,16 @@ export type {
   RowData,
   TableConfig,
   GridPosition,
+  GridWidth,
+  GridCalculationResult,
+  CreateTableFormData,
 } from './table.types';
-export type { TablesState, UIState } from './store.types';
+export type { 
+  TablesState, 
+  UIState, 
+  RootState,
+  CellUpdatePayload,
+  AddTablePayload,
+  CopyTablePayload,
+  SelectTablePayload
+} from './store.types';

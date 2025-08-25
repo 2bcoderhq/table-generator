@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
+import tablesReducer from './slices/tablesSlice';
+import uiReducer from './slices/uiSlice';
 
-// Store configuration - slices will be added in later tasks
 export const store = configureStore({
   reducer: {
-    // Reducers will be added in task 3
+    tables: tablesReducer,
+    ui: uiReducer,
   },
 });
 

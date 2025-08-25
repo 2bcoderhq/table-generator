@@ -1,0 +1,109 @@
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { v4 as uuidv4 } from 'uuid';
+import type { TablesState, CellUpdatePayload, AddTablePayload, CopyTablePayload } from '../../types/store.types';
+import type { TableData, ColumnConfig, RowData } from '../../types/table.types';
+
+const initialState: TablesState = {
+  items: [],
+  nextId: 1,
+};
+
+const tablesSlice = createSlice({
+  name: 'tables',
+  initialState,
+  reducers: {
+    addTable: (state, action: PayloadAction<AddTablePayload>) => {
+      const { name, columns, initialRows = 3 } = action.payload;
+      
+      // Create columns with IDs
+      const tableColumns: ColumnConfig[] = columns.map(col => ({
+        ...col,
+        id: uuidv4(),
+      }));
+
+      // Create initial rows
+      const rows: RowData[] = Array.from({ length: initialRows }, () => ({
+        id: uuidv4(),
+        cells: tableColumns.reduce((acc, col) => {
+          acc[col.id] = '';
+          return acc;
+        }, {} as Record<string, string>),
+      }));
+
+      const newTable: TableData = {
+        id: uuidv4(),
+        name,
+        createdAt: new Date(),
+        columns: tableColumns,
+        rows,
+      };
+
+      state.items.push(newTable);
+      state.nextId += 1;
+    },
+
+    copyTable: (state, action: PayloadAction<CopyTablePayload>) => {
+      const { tableId } = action.payload;
+      const originalTable = state.items.find(table => table.id === tableId);
+      
+      if (!originalTable) {
+        return;
+      }
+
+      // Create a deep copy of the table with new IDs
+      const copiedColumns: ColumnConfig[] = originalTable.columns.map(col => ({
+        ...col,
+        id: uuidv4(),
+      }));
+
+      const copiedRows: RowData[] = originalTable.rows.map(row => {
+        const newRowId = uuidv4();
+        const newCells: Record<string, string> = {};
+        
+        // Map old column IDs to new column IDs and copy cell values
+        originalTable.columns.forEach((oldCol, index) => {
+          const newColId = copiedColumns[index].id;
+          newCells[newColId] = row.cells[oldCol.id] || '';
+        });
+
+        return {
+          id: newRowId,
+          cells: newCells,
+        };
+      });
+
+      const copiedTable: TableData = {
+        id: uuidv4(),
+        name: `${originalTable.name} (Copy)`,
+        createdAt: new Date(),
+        columns: copiedColumns,
+        rows: copiedRows,
+      };
+
+      // Insert the copied table after the original table
+      const originalIndex = state.items.findIndex(table => table.id === tableId);
+      state.items.splice(originalIndex + 1, 0, copiedTable);
+      state.nextId += 1;
+    },
+
+    updateCell: (state, action: PayloadAction<CellUpdatePayload>) => {
+      const { tableId, rowId, columnId, value } = action.payload;
+      
+      const table = state.items.find(t => t.id === tableId);
+      if (!table) {
+        return;
+      }
+
+      const row = table.rows.find(r => r.id === rowId);
+      if (!row) {
+        return;
+      }
+
+      // Update the cell value
+      row.cells[columnId] = value;
+    },
+  },
+});
+
+export const { addTable, copyTable, updateCell } = tablesSlice.actions;
+export default tablesSlice.reducer;
