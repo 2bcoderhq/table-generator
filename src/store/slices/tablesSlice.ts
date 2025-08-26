@@ -3,6 +3,17 @@ import { v4 as uuidv4 } from 'uuid';
 import type { TablesState, CellUpdatePayload, AddTablePayload, CopyTablePayload, ReorderTablesPayload } from '../../types/store.types';
 import type { TableData, ColumnConfig, RowData } from '../../types/table.types';
 
+/**
+ * Redux slice for managing table state
+ * 
+ * Handles the following operations:
+ * - Creating new tables
+ * - Copying existing tables
+ * - Updating cell content
+ * - Reordering tables
+ * - Deleting tables
+ */
+
 const initialState: TablesState = {
   items: [],
   nextId: 1,
@@ -12,6 +23,15 @@ const tablesSlice = createSlice({
   name: 'tables',
   initialState,
   reducers: {
+    /**
+     * Adds new table to state
+     * 
+     * Creates table with specified columns and initial rows.
+     * Each column and row gets a unique ID.
+     * 
+     * @param state - current table state
+     * @param action - payload with table creation data
+     */
     addTable: (state, action: PayloadAction<AddTablePayload>) => {
       const { name, columns, initialRows = 3, initialData = [] } = action.payload;
       
@@ -74,6 +94,16 @@ const tablesSlice = createSlice({
       state.nextId += 1;
     },
 
+    /**
+     * Copies existing table
+     * 
+     * Creates deep copy of table with all data and structure.
+     * Each column and row gets a new unique ID.
+     * Copied table is placed after the original.
+     * 
+     * @param state - current table state
+     * @param action - payload with table ID to copy
+     */
     copyTable: (state, action: PayloadAction<CopyTablePayload>) => {
       const { tableId } = action.payload;
       const originalTable = state.items.find(table => table.id === tableId);
@@ -118,6 +148,15 @@ const tablesSlice = createSlice({
       state.nextId += 1;
     },
 
+    /**
+     * Updates cell content in table
+     * 
+     * Finds specified table, row and column,
+     * then updates cell value.
+     * 
+     * @param state - current table state
+     * @param action - payload with cell update data
+     */
     updateCell: (state, action: PayloadAction<CellUpdatePayload>) => {
       const { tableId, rowId, columnId, value } = action.payload;
       
@@ -135,6 +174,16 @@ const tablesSlice = createSlice({
       row.cells[columnId] = value;
     },
 
+    /**
+     * Reorders tables in list
+     * 
+     * Used for drag & drop functionality.
+     * Moves table from one position to another,
+     * updating order in items array.
+     * 
+     * @param state - current table state
+     * @param action - payload with dragged and target table IDs
+     */
     reorderTables: (state, action: PayloadAction<ReorderTablesPayload>) => {
       const { activeId, overId } = action.payload;
       
